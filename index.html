@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wortwerk Start</title>
+<meta name="description" content="Belajar bahasa Jerman dari nol (A1 sampai A2): pelajaran tata bahasa dalam bahasa Indonesia dan kosakata dengan pengulangan berjarak.">
+<meta name="theme-color" content="#15161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wortwerk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#15161a;--mut:#6b6a66;--line:#e3e0da;color-scheme:light dark;
+--ap:#dd2f7b;--gu:#8b3fd0;--ma:#2d63d8;--en:#0a98cf;--bu:#3b3e46;--ok:#1f9d55;--bad:#d93636;--de:#f2c230;--gr:#0f7a6c}
+@media (prefers-color-scheme:dark){:root{--bg:#111216;--card:#1b1d23;--ink:#eceae5;--mut:#9a9893;--line:#2b2e36}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:ui-serif,"New York",Georgia,serif}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:720px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo b{background:var(--ink);color:var(--bg);padding:0 6px;border-radius:4px;margin-right:2px}
+.logo span{font-weight:600;color:var(--gr);margin-left:4px}
+.lvl{margin-left:auto;font-weight:600;font-size:14px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+main{max-width:720px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px}
+.go button{border:0;border-radius:16px;padding:18px 16px;text-align:left;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.go button:disabled{opacity:.45;cursor:default}
+.go .n{font-size:44px;font-weight:800;line-height:1}
+.go .t{font-weight:600}.go small{opacity:.85;font-size:13px}
+#bLes{background:var(--ap)}#bRev{background:var(--ma)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 10px;font-weight:800}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--gu)}
+.stg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.stg div{border-radius:10px;padding:8px 2px;color:#fff}.stg b{display:block;font-size:20px}.stg span{font-size:10.5px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:0;border-radius:8px;padding:4px 9px;font-size:14px;color:#fff;background:#9b9891}
+.chip.g{border-radius:99px;font-family:inherit;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+label.f input{width:90px;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:90px;font:13px monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.fc{display:flex;gap:4px;align-items:flex-end;height:70px;margin-top:8px}.fc div{flex:1;background:var(--ma);border-radius:3px 3px 0 0;min-height:2px}
+.fcl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.units{display:flex;flex-direction:column;gap:6px}
+.unit{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;width:100%}
+.unit b{min-width:2.2em;font-size:13px;color:var(--mut)}.unit span{flex:1}.unit i{font-style:normal;font-size:12px;color:var(--mut)}
+.unit.cur{border-color:var(--gu)}.unit.lock{opacity:.5}
+.note{border-color:var(--gr)}
+#quiz{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.qtop{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px}
+.x{border:0;background:none;font-size:26px;line-height:1;padding:4px 8px}
+.qbar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--ok)}
+.prompt{flex:0 0 auto;min-height:30vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 18px;text-align:center;color:#fff;background:var(--ma)}
+.prompt.de{background:#17181d}.prompt.pl{background:#7a4b0c}.prompt.mean{background:var(--ma)}.prompt.gram{background:var(--gr)}
+.pw{font-size:clamp(32px,10vw,54px);line-height:1.08;font-weight:700;text-wrap:balance}
+.pw .art{font-weight:500;opacity:.7}
+.ps{margin-top:14px;font-size:19px;line-height:1.4;max-width:34em;opacity:.95}
+.ps mark{background:var(--de);color:#111;padding:0 3px;border-radius:3px}
+.ps .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--de);color:var(--de)}
+.pt{margin-top:8px;font-size:15px;opacity:.8;font-style:italic}
+.ptype{padding:8px;text-align:center;font-weight:800;font-size:14px;background:var(--card);border-bottom:1px solid var(--line)}
+.ptype.de{background:#2a2b31;color:#fff}.ptype.pl{background:#f0dcb6;color:#3e2604}.ptype.gram{background:#cfeee8;color:#06463e}
+form.ans{display:flex;padding:12px 14px 4px;gap:8px}
+form.ans input{flex:1;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center;outline:none}
+form.ans input:focus{border-color:var(--ink)}
+form.ans input.ok{background:var(--ok);color:#fff;border-color:var(--ok)}form.ans input.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+form.ans button{border:0;border-radius:12px;background:var(--ink);color:var(--bg);padding:0 18px;font-size:20px;font-weight:800}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.uml{display:flex;gap:6px;justify-content:center;padding:4px 14px}
+.uml button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:44px;min-height:40px;font-size:18px}
+.msg{text-align:center;padding:6px 14px;min-height:30px;font-weight:600}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.info{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 30px;flex:1}
+.info .w{font-size:26px;font-weight:700}
+.info dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:10px 0}.info dt{color:var(--mut);font-size:14px}.info dd{margin:0}
+.info .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.info .ex mark,.exl mark{background:var(--de);color:#111;padding:0 2px;border-radius:3px}
+.exl{margin:6px 0 0;padding-left:18px}.exl li{margin:0 0 8px;line-height:1.4}.exl .serif{font-size:17px}
+.ush{margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.tip{background:#fff6d8;color:#3d3104;border-radius:10px;padding:10px 12px;margin:8px 0}
+@media (prefers-color-scheme:dark){.tip{background:#3a3214;color:#f6e7b0}}
+.lnav{display:flex;gap:10px;padding:10px 14px 14px}.lnav .btn{flex:1}
+.pos{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 8px;opacity:.8;margin-top:6px}
+.md{line-height:1.6;font-size:16.5px}.md h3{font-size:17px;margin:18px 0 6px}.md ul{padding-left:20px;margin:6px 0}.md li{margin:3px 0}
+.md table{border-collapse:collapse;margin:8px 0;font-size:15.5px}.md td,.md th{border:1px solid var(--line);padding:5px 10px;text-align:left}.md th{background:var(--bg)}
+.md em{font-family:ui-serif,"New York",Georgia,serif;font-style:italic}
+.md p{margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo"><b>W</b>ortwerk<span>Start</span></div><span class="lvl" id="lvl">Unit 1</span></header>
+<main id="home">
+  <div class="panel note hide" id="install"><h2>Pasang ke Layar Utama dulu</h2><div class="mut">Supaya progres tersimpan aman di iPhone, buka halaman ini di <b>Safari</b>, ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas), lalu pilih <b>Tambah ke Layar Utama</b>. Setelah itu, selalu buka Wortwerk dari ikonnya.</div></div>
+  <div class="panel note hide" id="welcome"><h2>Selamat datang!</h2><div class="mut">Cara kerjanya begini. Kamu membuka <b>pelajaran</b> baru (tata bahasa dan kata), lalu aplikasi akan menanyakannya lagi di <b>ulangan</b> pada waktu yang pas: setelah 4 jam, 8 jam, sehari, dua hari, seminggu, dan seterusnya. Jawaban salah membuat kata turun tahap. Tidak ada tombol batal, jadi ketik dengan teliti.<br><br>Unit berikutnya terbuka setelah 90% isi unit sekarang mencapai tahap Guru. Kerjakan ulangan setiap hari, sedikit tapi rutin.</div><div class="row" style="margin-top:10px"><button class="btn pri" id="bWel">Mengerti, ayo mulai</button><button class="btn" id="bWelRestore">Saya punya file cadangan</button></div></div>
+  <div class="panel hide" id="warn" style="border-color:var(--bad);color:var(--bad)">Penyimpanan di perangkat ini gagal. Buka Cadangan, lalu simpan file cadangan sekarang.</div>
+  <div class="panel note hide" id="bkNudge"><h2>Waktunya membuat cadangan</h2><div class="mut" id="bkNudgeTxt"></div><div class="row" style="margin-top:10px"><button class="btn pri" id="bNudgeSave">Simpan file cadangan</button><button class="btn" id="bNudgeLater">Nanti</button></div></div>
+  <div class="go">
+    <button id="bLes"><span class="n" id="nLes">0</span><span><span class="t">Pelajaran</span><br><small id="sLes"></small></span></button>
+    <button id="bRev"><span class="n" id="nRev">0</span><span><span class="t">Ulangan</span><br><small id="sRev"></small></span></button>
+  </div>
+  <section class="panel"><h2 id="lvTitle">Unit 1</h2><div class="bar"><i id="lvBar" style="width:0"></i></div><div class="mut" id="lvTxt"></div><div class="chips" id="chips"></div></section>
+  <section class="panel"><h2>Tahap</h2><div class="stg" id="stg"></div></section>
+  <section class="panel"><h2>24 jam ke depan</h2><div class="mut" id="fcTxt"></div><div class="fc" id="fc"></div><div class="fcl"><span>sekarang</span><span>+12 jam</span><span>+24 jam</span></div></section>
+  <section class="panel"><h2>Semua unit</h2><div class="units" id="units"></div></section>
+  <section class="panel"><h2>Pengaturan</h2>
+    <label class="f">Pelajaran baru per hari <input id="sDaily" type="number" min="5" max="100" step="5" inputmode="numeric"></label>
+    <label class="f">Batas kata di tahap Magang (pelajaran berhenti di atas angka ini) <input id="sCap" type="number" min="30" max="500" step="10" inputmode="numeric"></label>
+    <div class="mut" id="pace"></div>
+  </section>
+  <section class="panel"><h2>Cadangan</h2><div class="mut" id="syncTxt">Progres tersimpan di iPhone ini setiap kali kamu menjawab.</div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="bSaveFile">Simpan file cadangan</button><button class="btn" id="bOpenFile">Pulihkan dari file</button><input type="file" id="fileIn" accept=".json,application/json,text/plain" class="hide"></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="bExp">Salin teks cadangan</button><button class="btn" id="bImpShow">Tempel teks cadangan</button></div>
+    <div id="impBox" class="hide" style="margin-top:10px"><textarea id="impTxt" placeholder="Tempel teks cadangan di sini"></textarea><div class="row"><button class="btn pri" id="bImp">Pulihkan</button><span class="mut" id="impMsg"></span></div></div>
+  </section>
+  <p class="mut">Daftar kata mengikuti Goethe-Zertifikat A1 dan A2. Pelajaran tata bahasa, catatan, dan kalimat contoh ditulis untuk aplikasi ini. <span id="ver"></span></p>
+</main>
+
+<section id="quiz" class="hide" aria-live="polite">
+  <div class="qtop"><button class="x" id="qx" aria-label="Kembali">×</button><div class="qbar"><i id="qbar"></i></div><span id="qcnt"></span></div>
+  <div id="lessonCard" class="hide" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="prompt de" id="lcP"></div>
+    <div class="info" id="lcI"></div>
+    <div class="lnav"><button class="btn" id="lcPrev">Kembali</button><button class="btn pri" id="lcNext">Lanjut</button></div>
+  </div>
+  <div id="qBox" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="prompt" id="qP"></div>
+    <div class="ptype" id="qT"></div>
+    <form class="ans" id="qF" autocomplete="off"><input id="qI" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Jawabanmu"><button aria-label="Kirim">›</button></form>
+    <div class="uml" id="uml"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button></div>
+    <div class="msg" id="qM"></div>
+    <div class="row hide" id="synRow" style="justify-content:center;padding:0 14px"><button class="btn" id="qSyn" type="button"></button></div>
+    <div class="info hide" id="qInfo"></div>
+  </div>
+</section>
+
+<script src="words.js"></script>
+<script>
+{
+const APPVER='1.0';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.COURSE||{units:[],grammar:{},words:[]};
+const WB={};C.words.forEach(w=>WB[w.id]=w);
+// one ordered list of items: each unit's grammar lessons first, then its words
+const IT=[],BY={};
+for(const u of C.units){for(const g of u.g){const it={id:'g:'+g,k:'g',l:u.n,g:C.grammar[g]};IT.push(it);BY[it.id]=it}
+  for(const id of u.w){const it={id,k:'w',l:u.n,w:WB[id]};IT.push(it);BY[id]=it}}
+const UNITS=C.units.length||1;
+const H=36e5,DY=864e5;
+const INT=[0,4*H,8*H,23*H,47*H,5*DY-H,10*DY-H,21*DY-H,60*DY-H,180*DY];
+const SN=['','Magang I','Magang II','Magang III','Magang IV','Guru I','Guru II','Master','Paham','Tuntas'];
+const SC=['#9b9891','var(--ap)','var(--ap)','var(--ap)','var(--ap)','var(--gu)','var(--gu)','var(--ma)','var(--en)','var(--bu)'];
+const ART={m:'der',f:'die',n:'das',pl:'die'};
+const POSN={noun:'kata benda',verb:'kata kerja',adj:'kata sifat',adv:'kata keterangan',prep:'kata depan',conj:'kata sambung',pron:'kata ganti',art:'artikel',part:'partikel',interj:'seruan',num:'angka',phrase:'ungkapan',poss:'kata ganti milik'};
+const KEY='wortwerk.start.v1',SCHEMA=1;
+// Progress is keyed by item id ("Tisch|noun", "g:g05"), never by position, so new or reordered content never touches it.
+// localStorage and IndexedDB both hold a copy; on start both are merged item by item and the newest record wins.
+const blankM=()=>({daily:15,cap:100,les:{},acc:{},t:0,bk:0,wel:0});
+const blank=()=>({v:SCHEMA,app:'start',w:{},m:blankM(),t:0});
+function parseState(t){try{const v=typeof t==='string'?JSON.parse(t):t;return v&&typeof v==='object'&&v.w&&typeof v.w==='object'?v:null}catch(e){return null}}
+function migrate(x){x.v=SCHEMA;x.app='start';x.m=Object.assign(blankM(),x.m||{});return x}
+function mergeInto(A,B){
+  if(!B)return false;B=migrate(B);let ch=false;
+  for(const[id,r]of Object.entries(B.w)){if(!r||typeof r!=='object')continue;const a=A.w[id];if(!a||(r.u||0)>(a.u||0)){A.w[id]=Object.assign({},r);ch=true}}
+  const bm=B.m,am=A.m;
+  const acc=Object.assign({},bm.acc||{});for(const[k,v]of Object.entries(am.acc||{}))acc[k]=[...new Set([...(acc[k]||[]),...v])];
+  const les=Object.assign({},bm.les||{});for(const[k,v]of Object.entries(am.les||{}))les[k]=Math.max(les[k]||0,v);
+  const bk=Math.max(am.bk||0,bm.bk||0),wel=Math.max(am.wel||0,bm.wel||0);
+  if((bm.t||0)>(am.t||0)){A.m=Object.assign({},am,bm);ch=true}
+  A.m.acc=acc;A.m.les=les;A.m.bk=bk;A.m.wel=wel;A.t=Math.max(A.t||0,B.t||0);return ch}
+let S=blank(),saveOK=true;
+try{mergeInto(S,parseState(localStorage.getItem(KEY)))}catch(e){}
+migrate(S);
+
+// ---------- persistence: localStorage + IndexedDB ----------
+let idb=null;
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('wortwerk-start',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbGet(k){return new Promise(res=>{try{const t=idb.transaction('kv').objectStore('kv').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbPut(k,v){return new Promise(res=>{try{const tx=idb.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}
+let idbT=null;
+function saveLocal(){
+  S.t=Date.now();const txt=JSON.stringify(S);let ok=false;
+  try{localStorage.setItem(KEY,txt);ok=true}catch(e){}
+  if(idb){clearTimeout(idbT);idbT=setTimeout(()=>{idbPut(KEY,txt).then(r=>{if(r&&!ok)setOK(true)})},300)}
+  setOK(ok||!!idb)}
+function setOK(ok){if(ok!==saveOK){saveOK=ok;$('warn').classList.toggle('hide',ok)}}
+const touch=()=>saveLocal(),touchMeta=()=>{S.m.t=Date.now();saveLocal()};
+async function initStore(){
+  idb=await idbOpen();
+  if(idb){const v=await idbGet(KEY);if(v&&mergeInto(S,parseState(v))&&!inQuiz)render();saveLocal()}
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const floorH=t=>Math.floor(t/H)*H;
+const head=w=>w.p==='noun'?(w.g==='pl'?'die':ART[w.g])+' '+w.de:w.de;
+const label=it=>it.k==='g'?it.g.t:head(it.w);
+
+// ---------- SRS / unlocking ----------
+function unitStats(l){const xs=IT.filter(i=>i.l===l);const g=xs.filter(i=>(S.w[i.id]?.s||0)>=5).length;return{n:xs.length,g,need:Math.ceil(xs.length*.9)}}
+function curUnit(){let l=1;while(l<UNITS){const s=unitStats(l);if(s.g>=s.need)l++;else break}return l}
+const apprCount=()=>IT.filter(i=>{const r=S.w[i.id];return r&&r.s>=1&&r.s<=4}).length;
+const lessonsToday=()=>S.m.les[today()]||0;
+function lessonPool(){const top=curUnit();return IT.filter(i=>i.l<=top&&!S.w[i.id])}
+function lessonAvail(){const pool=lessonPool();const room=Math.max(0,Math.min(S.m.daily-lessonsToday(),S.m.cap-apprCount()));return{pool,room,n:Math.min(pool.length,room)}}
+const due=()=>IT.filter(i=>{const r=S.w[i.id];return r&&r.s>=1&&r.n<=Date.now()});
+function grade(id,wrong){const r=S.w[id];const now=Date.now();
+  if(r.s===9){if(wrong){r.s=4}r.n=floorH(now+INT[r.s])}
+  else if(!wrong){r.s=Math.min(9,r.s+1);r.n=floorH(now+INT[r.s])}
+  else{const inc=Math.ceil(wrong/2),pen=r.s>=5?2:1;r.s=Math.max(1,r.s-inc*pen);r.n=floorH(now+INT[r.s])}
+  r.c=(r.c||0)+(wrong?0:1);r.x=(r.x||0)+(wrong?1:0);r.u=now;touch()}
+
+// ---------- answer checking ----------
+const deA=s=>s.replace(/\.\.\.|…/g,' ').toLowerCase().normalize('NFC').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.,!?;:'"’()]/g,'').replace(/\s+/g,' ').trim();
+const mn=s=>s.toLowerCase().normalize('NFC').replace(/\([^)]*\)/g,' ').replace(/[.,!?;:"’'()]/g,'').replace(/-/g,'').replace(/\s+/g,' ').trim().replace(/^(to|the|a|an) /,'');
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const tol=n=>n<=3?0:n<=7?1:2;
+function meaningCheck(w,a){const x=mn(a);if(!x)return null;
+  const cands=[...w.en,...w.in,...(S.m.acc[w.id]||[])].map(mn);
+  // Indonesian answers often add "ber-", "se-" etc.; compare against each word of a multi-word meaning too
+  if(cands.includes(x))return 'ok';
+  for(const c of cands)if(lev(x,c)<=tol(c.length))return 'ok';
+  if(deA(a)===deA(w.de)||deA(a)===deA(head(w)))return 'german';
+  return 'bad'}
+function checkWord(w,a,part,sn){const x=deA(a);if(!x)return{r:null};
+  if(part==='pl'){const t=deA(w.pl);return{r:(x===t||x==='die '+t)?'ok':'bad'}}
+  const t=deA(head(w));if(x===t)return{r:'ok'};
+  const hlf=((sn||w).hl||[]).map(deA),sf=hlf.join(' ');
+  const inSentence=hlf.length&&(x===sf||(hlf.length===1&&x===hlf[0]));
+  if(inSentence){if(w.p==='noun')return{r:'soft',m:'Untuk kata benda, ketik bentuk kamus (tunggal) dengan der / die / das.'};return{r:'ok',form:true}}
+  if(w.p==='noun'){const bare=x.replace(/^(der|die|das) /,'');
+    if(!/^(der|die|das) /.test(x)&&bare===deA(w.de))return{r:'soft',m:'Tambahkan artikelnya: der, die, atau das.'}
+    if(/^(der|die|das) /.test(x)&&bare===deA(w.de))return{r:'bad',m:'Artikelnya salah.'}}
+  if([...w.en,...w.in].map(mn).includes(mn(a)))return{r:'soft',m:'Itu artinya. Ketik kata Jermannya.'};
+  return{r:'bad'}}
+function checkGram(q,a){const x=deA(a);if(!x)return null;return q.a.some(z=>deA(z)===x)?'ok':'bad'}
+
+// ---------- tiny markdown for grammar lessons ----------
+function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>')}
+function md(src){const L=src.split('\n');let h='',i=0;
+  while(i<L.length){const l=L[i];
+    if(/^## /.test(l)){h+='<h3>'+inl(l.slice(3))+'</h3>';i++;continue}
+    if(/^\|/.test(l)){const rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++}
+      const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      h+='<table>';rows.forEach((r,j)=>{if(/^\|[\s:|-]+\|$/.test(r))return;const tag=j===0?'th':'td';h+='<tr>'+cells(r).map(c=>`<${tag}>${inl(c)}</${tag}>`).join('')+'</tr>'});h+='</table>';continue}
+    if(/^- /.test(l)){h+='<ul>';while(i<L.length&&/^- /.test(L[i])){h+='<li>'+inl(L[i].slice(2))+'</li>';i++}h+='</ul>';continue}
+    if(l.trim()){let p=l;i++;while(i<L.length&&L[i].trim()&&!/^(## |\||- )/.test(L[i])){p+=' '+L[i];i++}h+='<p>'+inl(p)+'</p>';continue}
+    i++}
+  return h}
+
+// ---------- rendering home ----------
+let inQuiz=false;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function render(){
+  const cu=curUnit(),U=C.units[cu-1]||{t:''};$('lvl').textContent='Unit '+cu+' / '+UNITS;
+  $('install').classList.toggle('hide',!(isIOS&&!standalone));
+  $('welcome').classList.toggle('hide',!!S.m.wel||Object.keys(S.w).length>0);
+  const la=lessonAvail();$('nLes').textContent=la.n;
+  $('sLes').textContent=!la.pool.length?'Naikkan unit untuk membuka lagi':la.room===0?(apprCount()>=S.m.cap?'Terlalu banyak di Magang: ulangan dulu':'Jatah hari ini sudah habis'):lessonsToday()+' selesai hari ini';
+  $('bLes').disabled=!la.n;
+  const d=due().length;$('nRev').textContent=d;$('bRev').disabled=!d;
+  const nx=IT.map(i=>S.w[i.id]).filter(r=>r&&r.s>=1&&r.n>Date.now()).map(r=>r.n).sort((a,b)=>a-b)[0];
+  $('sRev').textContent=d?'siap sekarang':nx?'berikutnya '+fmtIn(nx-Date.now()):'belum ada';
+  const us=unitStats(cu);$('lvTitle').textContent='Unit '+cu+': '+U.t;
+  $('lvBar').style.width=(us.n?Math.min(100,us.g/us.need*100):0)+'%';
+  $('lvTxt').textContent=cu<UNITS?us.g+' dari '+us.need+' item perlu mencapai Guru untuk membuka Unit '+(cu+1)+'.':us.g+' dari '+us.n+' item sudah di tahap Guru. Ini unit terakhir.';
+  $('chips').innerHTML=IT.filter(i=>i.l===cu).map(i=>{const s=S.w[i.id]?.s||0;return`<button class="chip ${i.k==='g'?'g':'serif'}" data-id="${esc(i.id)}" style="background:${SC[s]}">${esc(i.k==='g'?'§ '+i.g.t:i.w.de)}</button>`}).join('');
+  const cnt=[0,0,0,0,0];for(const i of IT){const r=S.w[i.id];if(!r||!r.s)continue;cnt[r.s<=4?0:r.s<=6?1:r.s-5]++}
+  $('stg').innerHTML=[['Magang','--ap'],['Guru','--gu'],['Master','--ma'],['Paham','--en'],['Tuntas','--bu']].map((x,i)=>`<div style="background:var(${x[1]})"><b>${cnt[i]}</b><span>${x[0]}</span></div>`).join('');
+  const now=Date.now(),bins=Array(24).fill(0);let tot=0;
+  for(const i of IT){const r=S.w[i.id];if(r&&r.s>=1&&r.n>now&&r.n<=now+24*H){bins[Math.min(23,Math.floor((r.n-now)/H))]++;tot++}}
+  const mx=Math.max(1,...bins);$('fc').innerHTML=bins.map(b=>`<div style="height:${b/mx*100}%" title="${b}"></div>`).join('');
+  $('fcTxt').textContent=tot?tot+' ulangan dalam 24 jam ke depan.':'Belum ada ulangan dalam 24 jam ke depan.';
+  $('units').innerHTML=C.units.map(u=>{const st=unitStats(u.n);const started=IT.filter(i=>i.l===u.n&&S.w[i.id]).length;
+    return`<div class="unit ${u.n===cu?'cur':u.n>cu?'lock':''}"><b>${u.lvl} · ${u.n}</b><span>${esc(u.t)}</span><i>${u.n>cu?'terkunci':started+'/'+st.n+' dibuka'}</i></div>`}).join('');
+  $('sDaily').value=S.m.daily;$('sCap').value=S.m.cap;
+  const total=IT.length,days=Math.ceil(total/S.m.daily);$('pace').textContent=`Dengan ${S.m.daily} pelajaran baru per hari, ${total} item di kursus ini butuh sekitar ${days} hari (${(days/30).toFixed(1)} bulan), ditambah waktu menunggu unit terbuka.`;
+  const started=Object.keys(S.w).length,since=Date.now()-(S.m.bk||0);
+  const nudge=started>=20&&since>7*DY&&!(S.m.snooze&&Date.now()<S.m.snooze);
+  $('bkNudge').classList.toggle('hide',!nudge);
+  if(nudge)$('bkNudgeTxt').textContent=(S.m.bk?'Cadangan terakhir: '+new Date(S.m.bk).toLocaleDateString('id-ID')+'. ':'Kamu belum pernah membuat cadangan. ')+'Simpan file cadangan ke iCloud Drive atau Files supaya progres tetap aman walaupun iPhone bermasalah.';
+  $('syncTxt').textContent='Progres tersimpan di iPhone ini setiap kali kamu menjawab.'+(S.m.bk?' Cadangan terakhir: '+new Date(S.m.bk).toLocaleDateString('id-ID')+'.':'');
+}
+function fmtIn(ms){const h=ms/H;return h<1?Math.max(1,Math.round(ms/6e4))+' menit lagi':h<48?Math.round(h)+' jam lagi':Math.round(h/24)+' hari lagi'}
+
+// ---------- cards ----------
+// reviews rotate through the review sentences / grammar questions; lessons use the lesson sentence
+function sentFor(it){if(it.sent)return it.sent;const x=BY[it.id];const r=S.w[it.id]||{};const k=(r.c||0)+(r.x||0);
+  if(x.k==='g'){return it.sent=x.g.q[(Q&&Q.kind==='lesson'?0:k)%x.g.q.length]}
+  const w=x.w;let o={s:w.s,si:w.si,hl:w.hl};
+  if(Q&&Q.kind!=='lesson'&&w.rs&&w.rs.length)o=w.rs[k%w.rs.length];
+  return it.sent=o}
+function hlSentence(sn,mode){
+  const set=new Set((sn.hl||[]).map(x=>x.toLowerCase()));
+  return esc(sn.s).replace(/[A-Za-zÄÖÜäöüß'’-]+/g,t=>set.has(t.toLowerCase())?(mode==='gap'?'<span class="gap">&nbsp;?&nbsp;</span>':`<mark>${t}</mark>`):t)}
+function wordInfo(w,sn){
+  const r=S.w[w.id];
+  let dl=`<dt>Arti</dt><dd>${esc(w.in.join(', '))}</dd><dt>Inggris</dt><dd>${esc(w.en.join(', '))}</dd><dt>Jenis kata</dt><dd>${esc(POSN[w.p]||w.p)}</dd>`;
+  if(w.p==='noun')dl+=`<dt>Artikel</dt><dd>${w.g==='pl'?'hanya jamak (die)':esc(ART[w.g])+' ('+(w.g==='m'?'maskulin':w.g==='f'?'feminin':'netral')+')'}</dd><dt>Jamak</dt><dd class="serif">${w.pl?'die '+esc(w.pl):'tidak ada bentuk jamak'}</dd>`;
+  const acc=S.m.acc[w.id];if(acc&&acc.length)dl+=`<dt>Juga diterima</dt><dd>${esc(acc.join(', '))}</dd>`;
+  if(r)dl+=`<dt>Tahap</dt><dd>${SN[r.s]}${r.s>=1&&r.s<9?' · ulang '+fmtIn(r.n-Date.now()):''}</dd>`;
+  const tip=w.tip?`<div class="tip">${inl(w.tip)}</div>`:'';
+  const ex=[{s:w.s,si:w.si,hl:w.hl}].concat(Q&&Q.kind==='lesson'?[]:[]);
+  return`<div class="w serif">${esc(head(w))}</div><span class="pos">${esc(POSN[w.p]||w.p)}</span>${tip}<dl>${dl}</dl>${sn&&sn.s!==w.s?`<div class="ex"><div class="mut" style="font-size:12px;margin-bottom:4px">Kalimat ulangan ini</div><div class="serif" style="font-size:18px">${hlSentence(sn)}</div><div class="mut">${esc(sn.si)}</div></div>`:''}<div class="ex">${sn&&sn.s!==w.s?'<div class="mut" style="font-size:12px;margin-bottom:4px">Kalimat pelajaran</div>':''}<div class="serif" style="font-size:18px">${hlSentence(w)}</div><div class="mut">${esc(w.si)}</div></div>`}
+function gramInfo(g,full){const ex=g.q.slice(0,3).map(q=>`<li><span class="serif">${esc(q.q.replace('___','['+q.a[0]+']'))}</span>${q.h?'<br><span class="mut">'+esc(q.h)+'</span>':''}</li>`).join('');
+  return`<div class="md">${full?md(g.md):''}</div>${full?'':'<div class="ush">Contoh</div>'}${full?'':`<ul class="exl">${ex}</ul>`}${full?'':'<div class="row" style="margin-top:10px"><button class="btn" id="bReadG">Baca pelajaran lengkap</button></div>'}`}
+
+// ---------- quiz engine ----------
+let Q=null;
+function partsOf(it){if(it.k==='g')return['g'];const w=it.w;const p=['m','w'];if(w.p==='noun'&&w.pl)p.push('pl');return p}
+function startQuiz(kind,ids){
+  inQuiz=true;$('home').classList.add('hide');$('quiz').classList.remove('hide');
+  Q={kind,items:ids.map(id=>({id,parts:partsOf(BY[id]),wrong:0})),done:0,total:ids.length,cur:null,answered:false};
+  Q.active=[];refill();
+  if(kind==='lesson'){Q.lessonIds=ids;Q.lessonIdx=0;showLesson()}else next()}
+function refill(){while(Q.active.length<10&&Q.items.length)Q.active.push(Q.items.shift())}
+function showLesson(){
+  $('qBox').classList.add('hide');$('lessonCard').classList.remove('hide');$('lessonCard').style.display='flex';
+  const x=BY[Q.lessonIds[Q.lessonIdx]];
+  if(x.k==='g'){$('lcP').className='prompt gram';$('lcP').style.minHeight='auto';$('lcP').innerHTML=`<div class="mut" style="color:#fff;opacity:.8">Tata bahasa · Unit ${x.l}</div><div class="pw" style="font-size:clamp(24px,7vw,34px)">${esc(x.g.t)}</div>`;$('lcI').innerHTML=gramInfo(x.g,true)}
+  else{const w=x.w;$('lcP').className='prompt de';$('lcP').style.minHeight='';$('lcP').innerHTML=`<div class="pw serif">${w.p==='noun'?`<span class="art">${esc(w.g==='pl'?'die':ART[w.g])}</span> `:''}${esc(w.de)}</div><div class="ps serif">${hlSentence(w)}</div><div class="pt">${esc(w.si)}</div>`;$('lcI').innerHTML=wordInfo(w)}
+  $('lcI').scrollTop=0;
+  $('lcPrev').disabled=Q.lessonIdx===0;$('lcNext').textContent=Q.lessonIdx===Q.lessonIds.length-1?'Mulai kuis':'Lanjut';
+  $('qcnt').textContent=(Q.lessonIdx+1)+' / '+Q.lessonIds.length;$('qbar').style.width='0'}
+function next(){
+  $('lessonCard').classList.add('hide');$('lessonCard').style.display='none';$('qBox').classList.remove('hide');
+  refill();
+  if(!Q.active.length){finish();return}
+  const it=Q.active[Math.floor(Math.random()*Q.active.length)];
+  const part=it.parts[Math.floor(Math.random()*it.parts.length)];
+  Q.cur={it,part};Q.answered=false;
+  const x=BY[it.id];const P=$('qP'),T=$('qT');const sn=sentFor(it);const I=$('qI');
+  if(part==='g'){const q=sn;const isDe=/___/.test(q.q);P.className='prompt gram';
+    P.innerHTML=`<div class="mut" style="color:#fff;opacity:.8;font-size:13px">§ ${esc(x.g.t)}</div><div class="ps ${isDe?'serif':''}" style="font-size:22px">${isDe?esc(q.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(q.q)}</div>${q.h?`<div class="pt">${esc(q.h)}</div>`:''}`;
+    T.className='ptype gram';T.textContent=isDe?'Isi bagian yang kosong':'Jawab singkat';I.lang=isDe?'de':'id';I.placeholder=isDe?'Deutsch':'jawaban'}
+  else{const w=x.w;
+  if(part==='m'){P.className='prompt mean';P.innerHTML=`<div class="pw serif">${esc(head(w))}</div><div class="ps serif">${hlSentence(sn)}</div>`;T.className='ptype';T.textContent='Artinya, dalam bahasa Indonesia atau Inggris';I.lang='id';I.placeholder='arti'}
+  else if(part==='w'){P.className='prompt de';P.innerHTML=`<div class="pw" style="font-size:clamp(26px,7vw,40px)">${esc(w.in.slice(0,3).join(', '))}</div><div class="pt" style="font-style:normal">${esc(POSN[w.p]||w.p)}</div><div class="ps serif">${hlSentence(sn,'gap')}</div><div class="pt">${esc(sn.si)}</div>`;T.className='ptype de';T.textContent=w.p==='noun'?'Kata benda Jerman, dengan der / die / das':w.p==='phrase'?'Ungkapan dalam bahasa Jerman':'Kata Jerman: bentuk kamus atau bentuk di kalimat';I.lang='de';I.placeholder='Deutsch'}
+  else{P.className='prompt pl';P.innerHTML=`<div class="pw serif">${esc(head(w))}</div>`;T.className='ptype pl';T.textContent='Bentuk jamaknya (die …)';I.lang='de';I.placeholder='die …'}}
+  I.value='';I.className='';I.readOnly=false;
+  $('uml').classList.toggle('hide',part==='m');$('synRow').classList.add('hide');$('qM').textContent='';$('qM').className='msg';$('qInfo').classList.add('hide');
+  $('qcnt').textContent=Q.done+' / '+Q.total;$('qbar').style.width=(Q.done/Q.total*100)+'%';
+  setTimeout(()=>I.focus(),30)}
+function shake(m){const I=$('qI');I.classList.remove('shake');void I.offsetWidth;I.classList.add('shake');$('qM').className='msg';$('qM').textContent=m}
+let lastSyn=null;
+$('qSyn').onclick=()=>{if(!lastSyn)return;const l=(S.m.acc[lastSyn.id]=S.m.acc[lastSyn.id]||[]);if(!l.includes(lastSyn.a))l.push(lastSyn.a);touchMeta();
+  $('qSyn').textContent='Ditambahkan. Kali ini tetap dihitung salah.';lastSyn=null;$('qI').focus()};
+function submit(){
+  const I=$('qI');
+  if(Q.answered){next();return}
+  const a=I.value.trim();if(!a){shake('Ketik jawabanmu dulu.');return}
+  const {it,part}=Q.cur;const x=BY[it.id];let res,formNote=false,extra='';
+  if(part==='g'){res=checkGram(it.sent,a)}
+  else{const w=x.w;
+    if(part==='m'){res=meaningCheck(w,a);if(res==='german'){shake('Itu kata Jermannya. Ketik artinya.');return}}
+    else{const c=checkWord(w,a,part,it.sent);if(c.r==='soft'){shake(c.m);return}res=c.r;formNote=!!c.form;extra=c.m||''}}
+  Q.answered=true;I.readOnly=true;
+  const ok=res==='ok';I.className=ok?'ok':'bad';
+  if(ok){it.parts=it.parts.filter(p=>p!==part);$('qM').className='msg ok';
+    if(part==='g')$('qM').textContent='Benar';
+    else{const w=x.w;$('qM').textContent=part==='m'&&!w.en.map(mn).concat(w.in.map(mn)).includes(mn(a))?'Benar ('+w.in[0]+')':formNote?'Benar. Bentuk kamusnya: '+head(w):'Benar'}}
+  else{it.wrong++;$('qM').className='msg bad';
+    if(part==='g'){const q=it.sent;$('qM').textContent='Jawaban: '+q.a[0];$('qInfo').innerHTML=gramInfo(x.g,false);$('qInfo').classList.remove('hide');const b=$('bReadG');if(b)b.onclick=()=>{$('qInfo').innerHTML=gramInfo(x.g,true)}}
+    else{const w=x.w;if(part==='m'){lastSyn={id:w.id,a};$('qSyn').textContent='Jawabanku benar: terima "'+a+'" mulai sekarang';$('synRow').classList.remove('hide')}
+      $('qM').textContent=(extra?extra+' ':'')+'Jawaban: '+(part==='m'?w.in.slice(0,2).join(', ')+' / '+w.en.slice(0,2).join(', '):part==='w'?head(w):'die '+w.pl);
+      $('qInfo').innerHTML=wordInfo(w,it.sent);$('qInfo').classList.remove('hide')}}
+  if(!it.parts.length){Q.active=Q.active.filter(z=>z!==it);Q.done++;finishItem(it)}
+  $('qcnt').textContent=Q.done+' / '+Q.total;$('qbar').style.width=(Q.done/Q.total*100)+'%';
+  if(ok&&!formNote)setTimeout(()=>{if(Q&&Q.answered&&Q.cur&&Q.cur.it===it&&Q.cur.part===part)next()},650)}
+function finishItem(it){
+  const now=Date.now();
+  if(Q.kind==='lesson'){S.w[it.id]={s:1,n:floorH(now+INT[1]),u:now,c:0,x:0};S.m.les[today()]=(S.m.les[today()]||0)+1;touchMeta()}
+  else grade(it.id,it.wrong)}
+function finish(){if(Q.kind==='lesson'&&lessonAvail().n){Q=null;startLessons();return}exitQuiz()}
+function exitQuiz(){inQuiz=false;Q=null;$('quiz').classList.add('hide');$('home').classList.remove('hide');render();saveLocal()}
+function startLessons(){const la=lessonAvail();const ids=la.pool.slice(0,Math.min(5,la.n)).map(i=>i.id);if(!ids.length)return;startQuiz('lesson',ids)}
+
+// ---------- backup ----------
+function backupName(){const d=new Date();return 'wortwerk-start-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json'}
+async function saveFile(){
+  S.m.bk=Date.now();S.m.snooze=0;touchMeta();
+  const txt=JSON.stringify(S),name=backupName();
+  try{const f=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Cadangan Wortwerk Start'});showNote('Cadangan dibuat. Simpan ke Files atau iCloud Drive.');render();return}}catch(e){if(e&&e.name==='AbortError'){S.m.bk=0;touchMeta();render();return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  showNote('File cadangan '+name+' diunduh.');render()}
+function importText(t){const v=parseState(t);const msg=$('impMsg');
+  if(!v){msg.textContent='Itu bukan cadangan yang valid.';showNote('File itu bukan cadangan Wortwerk Start yang valid.');return}
+  if(v.app&&v.app!=='start'){showNote('Ini cadangan aplikasi Wortwerk yang lain, bukan Wortwerk Start.');return}
+  const before=Object.keys(S.w).length;mergeInto(S,v);migrate(S);S.m.wel=1;touchMeta();render();
+  const n=Object.keys(S.w).length;const txt='Cadangan digabung. Item dengan progres: '+n+' (sebelumnya '+before+'). Progres yang lebih baru di iPhone ini tetap dipakai.';
+  msg.textContent=txt;showNote(txt)}
+function showNote(t){$('syncTxt').textContent=t}
+
+// ---------- events ----------
+$('bLes').onclick=startLessons;
+$('bRev').onclick=()=>{const ids=due().map(i=>i.id).sort(()=>Math.random()-.5);if(ids.length)startQuiz('review',ids)};
+$('qx').onclick=exitQuiz;
+$('lcPrev').onclick=()=>{if(Q.lessonIdx>0){Q.lessonIdx--;showLesson()}};
+const lcNextDefault=()=>{if(Q.lessonIdx<Q.lessonIds.length-1){Q.lessonIdx++;showLesson()}else next()};
+$('lcNext').onclick=lcNextDefault;
+$('qF').addEventListener('submit',e=>{e.preventDefault();submit()});
+$('uml').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const I=$('qI');if(I.readOnly)return;
+  const s=I.selectionStart??I.value.length,t=I.selectionEnd??s;I.value=I.value.slice(0,s)+b.textContent+I.value.slice(t);I.focus();I.setSelectionRange(s+1,s+1)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  inQuiz=true;$('home').classList.add('hide');$('quiz').classList.remove('hide');Q={kind:'view',lessonIds:[b.dataset.id],lessonIdx:0};showLesson();$('lcNext').textContent='Tutup';$('lcNext').onclick=()=>{$('lcNext').onclick=lcNextDefault;exitQuiz()}});
+$('sDaily').onchange=e=>{S.m.daily=Math.max(5,Math.min(100,+e.target.value||15));touchMeta();render()};
+$('sCap').onchange=e=>{S.m.cap=Math.max(30,Math.min(500,+e.target.value||100));touchMeta();render()};
+$('bSaveFile').onclick=saveFile;$('bNudgeSave').onclick=saveFile;
+$('bNudgeLater').onclick=()=>{S.m.snooze=Date.now()+2*DY;touchMeta();render()};
+$('bOpenFile').onclick=()=>$('fileIn').click();
+$('bWelRestore').onclick=()=>$('fileIn').click();
+$('bWel').onclick=()=>{S.m.wel=1;touchMeta();render()};
+$('fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(String(r.result));r.readAsText(f);e.target.value=''};
+$('bExp').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);S.m.bk=Date.now();touchMeta();showNote('Teks cadangan disalin. Tempel di Catatan atau kirim ke dirimu sendiri.')}catch(e){$('impBox').classList.remove('hide');$('impTxt').value=t;$('impMsg').textContent='Salin teks ini dan simpan baik-baik.'}};
+$('bImpShow').onclick=()=>$('impBox').classList.toggle('hide');
+$('bImp').onclick=()=>importText($('impTxt').value);
+$('ver').textContent='Versi '+APPVER+'.';
+window.__t={IT,BY,st:()=>S,startQuiz,sentFor,checkWord,checkGram,q:()=>Q,saveLocal};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocal();else if(!inQuiz)render()});
+window.addEventListener('pagehide',saveLocal);
+setInterval(()=>{if(!inQuiz)render()},60000);
+render();initStore();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
